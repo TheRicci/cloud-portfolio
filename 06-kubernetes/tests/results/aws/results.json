@@ -1,0 +1,111 @@
+{
+  "context": "k8s-lab-aws",
+  "finished_utc": "2026-11-27T22:48:21Z",
+  "failed": 0,
+  "cases": [
+    {
+      "case": "01-cluster-ready",
+      "status": "pass",
+      "seconds": 17,
+      "observations": {
+        "cloud": "aws",
+        "kubernetes_version": "v1.37.1-eks-91f89a9",
+        "nodes_ready_seconds": "3",
+        "node_type": "t3.medium",
+        "node_os_image": "Amazon Linux 2023.12.20261118",
+        "system_pods_ready_seconds": "4",
+        "system_pod_count": "6"
+      }
+    },
+    {
+      "case": "02-first-rollout",
+      "status": "pass",
+      "seconds": 7,
+      "observations": {
+        "rollout_seconds": "2",
+        "pods_on_distinct_nodes": "2"
+      }
+    },
+    {
+      "case": "03-load-balancer",
+      "status": "pass",
+      "seconds": 13,
+      "observations": {
+        "address_seconds": "2",
+        "address_kind": "dns-name",
+        "address": "a08921d3b28c947cba7408cb12a2d7a3-2045048481.us-east-1.elb.amazonaws.com",
+        "load_balancer_type": "classic",
+        "service_ports": "80->http",
+        "service_node_port": "31660"
+      }
+    },
+    {
+      "case": "04-traffic-from-outside",
+      "status": "pass",
+      "seconds": 43,
+      "observations": {
+        "seconds_to_first_answer": "11",
+        "requests_sent": "20",
+        "requests_wrong": "0"
+      }
+    },
+    {
+      "case": "05-cluster-dns",
+      "status": "pass",
+      "seconds": 19,
+      "observations": {
+        "answer_inside_cluster": "v1"
+      }
+    },
+    {
+      "case": "06-rolling-update",
+      "status": "pass",
+      "seconds": 29,
+      "observations": {
+        "update_seconds": "4",
+        "requests_during_update": "21",
+        "requests_failed": "0"
+      }
+    },
+    {
+      "case": "07-bad-release",
+      "status": "pass",
+      "seconds": 44,
+      "observations": {
+        "ready_replicas_during_bad_release": "2",
+        "requests_during_bad_release": "36",
+        "requests_failed": "0"
+      }
+    },
+    {
+      "case": "08-rollback",
+      "status": "pass",
+      "seconds": 15,
+      "observations": {
+        "rollback_seconds": "4",
+        "revision_after_rollback": "4"
+      }
+    },
+    {
+      "case": "09-node-drain",
+      "status": "pass",
+      "seconds": 42,
+      "observations": {
+        "drain_seconds": "15",
+        "ready_replicas_while_drained": "1",
+        "pending_pods_while_drained": "1",
+        "recovery_seconds": "3",
+        "requests_during_drain": "34",
+        "requests_failed": "0"
+      }
+    },
+    {
+      "case": "10-insecure-pod-rejected",
+      "status": "pass",
+      "seconds": 4,
+      "observations": {
+        "refusal_message": "Error from server (Forbidden): error when creating \"C:/Users/Ricci/Documents/GitHub/cloud-portfolio/06-kubernetes/tests/cases/../fixtures/privileged-pod.yaml\": pods \"should-be-refused\" is forbidden: violates PodSecurity \"restricted:latest\": privileged (container \"bad\" must not set securityContext.pr"
+      }
+    }
+  ]
+}

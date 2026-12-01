@@ -1,0 +1,5 @@
+OBS seconds_to_first_answer=11
+PASS first answer received
+OBS requests_sent=20
+OBS requests_wrong=0
+PASS 20 of 20 requests returned 200 and 'v1'

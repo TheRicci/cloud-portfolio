@@ -1,0 +1,23 @@
+Name:                        echo
+Namespace:                   lab
+Labels:                      app=echo
+Annotations:                 <none>
+Selector:                    app=echo
+Type:                        LoadBalancer
+IP Family Policy:            SingleStack
+IP Families:                 IPv4
+IP:                          172.20.115.108
+IPs:                         172.20.115.108
+LoadBalancer Ingress:        a08921d3b28c947cba7408cb12a2d7a3-2045048481.us-east-1.elb.amazonaws.com
+Port:                        http  80/TCP
+TargetPort:                  http/TCP
+NodePort:                    http  31660/TCP
+Endpoints:                   10.78.0.206:5678,10.78.1.214:5678
+Session Affinity:            None
+External Traffic Policy:     Cluster
+LoadBalancer Source Ranges:  <ALLOWED_IP>/32
+Events:
+  Type    Reason                Age    From                Message
+  ----    ------                ----   ----                -------
+  Normal  EnsuringLoadBalancer  4m15s  service-controller  Ensuring load balancer
+  Normal  EnsuredLoadBalancer   4m12s  service-controller  Ensured load balancer

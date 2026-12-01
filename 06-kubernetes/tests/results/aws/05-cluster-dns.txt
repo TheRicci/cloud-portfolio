@@ -1,0 +1,2 @@
+OBS answer_inside_cluster=v1
+PASS http://echo.lab.svc.cluster.local/ answered 'v1' from inside the cluster

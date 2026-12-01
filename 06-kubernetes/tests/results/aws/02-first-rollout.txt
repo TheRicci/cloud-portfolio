@@ -1,0 +1,4 @@
+OBS rollout_seconds=2
+PASS rollout complete
+OBS pods_on_distinct_nodes=2
+PASS 2 pods ready, each on its own node

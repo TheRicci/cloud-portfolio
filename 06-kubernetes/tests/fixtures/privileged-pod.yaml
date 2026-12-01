@@ -1,0 +1,14 @@
+# A pod that breaks the "restricted" rules on purpose. Case 10 expects the API server to refuse it.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: should-be-refused
+spec:
+  restartPolicy: Never
+  containers:
+    - name: bad
+      image: busybox:1.36.1
+      command: ["sleep", "60"]
+      securityContext:
+        privileged: true
+        runAsUser: 0

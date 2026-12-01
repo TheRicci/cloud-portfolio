@@ -1,0 +1,63 @@
+LAST SEEN   TYPE      REASON                 OBJECT                       MESSAGE
+4m25s       Normal    ScalingReplicaSet      deployment/echo              Scaled up replica set echo-6fd7968b59 from 0 to 2
+4m25s       Normal    Pulling                pod/echo-6fd7968b59-glbdv    Pulling image "hashicorp/http-echo:1.0"
+4m25s       Normal    SuccessfulCreate       replicaset/echo-6fd7968b59   Created pod: echo-6fd7968b59-w2f9b
+4m25s       Normal    SuccessfulCreate       replicaset/echo-6fd7968b59   Created pod: echo-6fd7968b59-glbdv
+4m25s       Normal    Scheduled              pod/echo-6fd7968b59-glbdv    Successfully assigned lab/echo-6fd7968b59-glbdv to ip-10-78-0-62.ec2.internal
+4m25s       Normal    Pulling                pod/echo-6fd7968b59-w2f9b    Pulling image "hashicorp/http-echo:1.0"
+4m25s       Normal    Scheduled              pod/echo-6fd7968b59-w2f9b    Successfully assigned lab/echo-6fd7968b59-w2f9b to ip-10-78-1-22.ec2.internal
+4m24s       Normal    Pulled                 pod/echo-6fd7968b59-glbdv    Successfully pulled image "hashicorp/http-echo:1.0" in 865ms (865ms including waiting). Image size: 4631705 bytes.
+4m24s       Normal    Created                pod/echo-6fd7968b59-glbdv    Container created
+4m24s       Normal    Created                pod/echo-6fd7968b59-w2f9b    Container created
+4m24s       Normal    Pulled                 pod/echo-6fd7968b59-w2f9b    Successfully pulled image "hashicorp/http-echo:1.0" in 930ms (930ms including waiting). Image size: 4631705 bytes.
+4m23s       Normal    Started                pod/echo-6fd7968b59-w2f9b    Container started
+4m23s       Normal    Started                pod/echo-6fd7968b59-glbdv    Container started
+4m21s       Normal    EnsuringLoadBalancer   service/echo                 Ensuring load balancer
+4m18s       Normal    EnsuredLoadBalancer    service/echo                 Ensured load balancer
+2m45s       Normal    Scheduled              pod/dns-check                Successfully assigned lab/dns-check to ip-10-78-0-62.ec2.internal
+2m44s       Normal    Created                pod/dns-check                Container created
+2m44s       Normal    Pulled                 pod/dns-check                Successfully pulled image "busybox:1.36.1" in 516ms (516ms including waiting). Image size: 2217006 bytes.
+2m44s       Normal    Pulling                pod/dns-check                Pulling image "busybox:1.36.1"
+2m43s       Normal    Started                pod/dns-check                Container started
+2m21s       Normal    SuccessfulCreate       replicaset/echo-b66c744cb    Created pod: echo-b66c744cb-8dpzz
+2m21s       Normal    ScalingReplicaSet      deployment/echo              Scaled up replica set echo-b66c744cb from 0 to 1
+2m21s       Normal    Scheduled              pod/echo-b66c744cb-8dpzz     Successfully assigned lab/echo-b66c744cb-8dpzz to ip-10-78-0-62.ec2.internal
+2m20s       Normal    ScalingReplicaSet      deployment/echo              Scaled up replica set echo-b66c744cb from 1 to 2
+2m20s       Normal    Killing                pod/echo-6fd7968b59-glbdv    Stopping container echo
+2m20s       Normal    SuccessfulDelete       replicaset/echo-6fd7968b59   Deleted pod: echo-6fd7968b59-glbdv
+2m20s       Normal    Pulled                 pod/echo-b66c744cb-8dpzz     Container image "hashicorp/http-echo:1.0" already present on machine and can be accessed by the pod
+2m20s       Normal    Created                pod/echo-b66c744cb-8dpzz     Container created
+2m20s       Normal    Started                pod/echo-b66c744cb-8dpzz     Container started
+2m20s       Normal    SuccessfulCreate       replicaset/echo-b66c744cb    Created pod: echo-b66c744cb-dhz6s
+2m20s       Normal    ScalingReplicaSet      deployment/echo              Scaled down replica set echo-6fd7968b59 from 2 to 1
+2m20s       Normal    Scheduled              pod/echo-b66c744cb-dhz6s     Successfully assigned lab/echo-b66c744cb-dhz6s to ip-10-78-0-62.ec2.internal
+2m19s       Normal    ScalingReplicaSet      deployment/echo              Scaled down replica set echo-6fd7968b59 from 1 to 0
+2m19s       Normal    Pulled                 pod/echo-b66c744cb-dhz6s     Container image "hashicorp/http-echo:1.0" already present on machine and can be accessed by the pod
+2m19s       Normal    Created                pod/echo-b66c744cb-dhz6s     Container created
+2m19s       Normal    Started                pod/echo-b66c744cb-dhz6s     Container started
+2m19s       Normal    Killing                pod/echo-6fd7968b59-w2f9b    Stopping container echo
+2m19s       Normal    SuccessfulDelete       replicaset/echo-6fd7968b59   Deleted pod: echo-6fd7968b59-w2f9b
+111s        Normal    Scheduled              pod/echo-597dfc6957-vrtcr    Successfully assigned lab/echo-597dfc6957-vrtcr to ip-10-78-1-22.ec2.internal
+111s        Normal    ScalingReplicaSet      deployment/echo              Scaled up replica set echo-597dfc6957 from 0 to 1
+111s        Normal    SuccessfulCreate       replicaset/echo-597dfc6957   Created pod: echo-597dfc6957-vrtcr
+97s         Normal    Pulling                pod/echo-597dfc6957-vrtcr    Pulling image "hashicorp/http-echo:0.0.0-does-not-exist"
+96s         Warning   Failed                 pod/echo-597dfc6957-vrtcr    Error: ErrImagePull
+96s         Warning   Failed                 pod/echo-597dfc6957-vrtcr    Failed to pull image "hashicorp/http-echo:0.0.0-does-not-exist": rpc error: code = NotFound desc = failed to pull and unpack image "docker.io/hashicorp/http-echo:0.0.0-does-not-exist": failed to resolve reference "docker.io/hashicorp/http-echo:0.0.0-does-not-exist": docker.io/hashicorp/http-echo:0.0.0-does-not-exist: not found
+85s         Normal    BackOff                pod/echo-597dfc6957-vrtcr    Back-off pulling image "hashicorp/http-echo:0.0.0-does-not-exist"
+85s         Warning   Failed                 pod/echo-597dfc6957-vrtcr    Error: ImagePullBackOff
+72s         Normal    ScalingReplicaSet      deployment/echo              Scaled down replica set echo-597dfc6957 from 1 to 0
+72s         Normal    SuccessfulDelete       replicaset/echo-597dfc6957   Deleted pod: echo-597dfc6957-vrtcr
+49s         Normal    SuccessfulCreate       replicaset/echo-b66c744cb    Created pod: echo-b66c744cb-fpj6m
+49s         Normal    Killing                pod/echo-b66c744cb-dhz6s     Stopping container echo
+49s         Normal    Scheduled              pod/echo-b66c744cb-fpj6m     Successfully assigned lab/echo-b66c744cb-fpj6m to ip-10-78-1-22.ec2.internal
+48s         Normal    Started                pod/echo-b66c744cb-fpj6m     Container started
+48s         Normal    Created                pod/echo-b66c744cb-fpj6m     Container created
+48s         Normal    Pulled                 pod/echo-b66c744cb-fpj6m     Container image "hashicorp/http-echo:1.0" already present on machine and can be accessed by the pod
+43s         Normal    SuccessfulCreate       replicaset/echo-b66c744cb    Created pod: echo-b66c744cb-ptsk2
+43s         Normal    Killing                pod/echo-b66c744cb-8dpzz     Stopping container echo
+38s         Warning   FailedScheduling       pod/echo-b66c744cb-ptsk2     0/2 nodes are available: 1 node(s) didn't match pod topology spread constraints, 1 node(s) were unschedulable. preemption: 0/2 nodes are available: 1 No preemption victims found for incoming pod, 1 Preemption is not helpful for scheduling.
+23s         Normal    Scheduled              pod/echo-b66c744cb-ptsk2     Successfully assigned lab/echo-b66c744cb-ptsk2 to ip-10-78-0-62.ec2.internal
+23s         Warning   FailedScheduling       pod/echo-b66c744cb-ptsk2     0/2 nodes are available: 1 node(s) didn't match pod topology spread constraints, 1 node(s) had untolerated taint(s). preemption: 0/2 nodes are available: 1 No preemption victims found for incoming pod, 1 Preemption is not helpful for scheduling.
+23s         Normal    Started                pod/echo-b66c744cb-ptsk2     Container started
+23s         Normal    Created                pod/echo-b66c744cb-ptsk2     Container created
+23s         Normal    Pulled                 pod/echo-b66c744cb-ptsk2     Container image "hashicorp/http-echo:1.0" already present on machine and can be accessed by the pod

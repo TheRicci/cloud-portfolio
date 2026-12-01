@@ -1,0 +1,3 @@
+OBS rollback_seconds=4
+OBS revision_after_rollback=4
+PASS rolled back, answering 'v2' with 2 ready replicas

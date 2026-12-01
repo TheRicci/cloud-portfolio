@@ -1,0 +1,17 @@
+{
+  "meta": {
+    "cloud": "aws",
+    "session_id": "s11271932",
+    "region": "us-east-1",
+    "kubernetes_version_requested": "1.37",
+    "nodes": "t3.medium x 2",
+    "started_utc": "2026-11-27T22:32:27Z"
+  },
+  "timing_create_cluster_seconds": 667,
+  "timing_kubeconfig_and_api_seconds": 10,
+  "timing_deploy_v1_seconds": 14,
+  "test_cases_failed": 0,
+  "kubernetes_version_actual": "1.37",
+  "total_seconds_before_teardown": 978,
+  "total_seconds": 1797
+}

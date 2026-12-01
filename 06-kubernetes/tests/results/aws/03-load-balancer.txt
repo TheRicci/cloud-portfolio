@@ -1,0 +1,7 @@
+OBS address_seconds=2
+OBS address_kind=dns-name
+OBS address=a08921d3b28c947cba7408cb12a2d7a3-2045048481.us-east-1.elb.amazonaws.com
+PASS Service has an external address
+OBS load_balancer_type=classic
+OBS service_ports=80->http
+OBS service_node_port=31660

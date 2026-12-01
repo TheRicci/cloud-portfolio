@@ -1,0 +1,6 @@
+PASS the new pod cannot pull its image
+PASS the rollout is stalled, as it should be
+OBS ready_replicas_during_bad_release=2
+OBS requests_during_bad_release=36
+OBS requests_failed=0
+PASS old pods kept serving 'v2' with 0 failed requests out of 36

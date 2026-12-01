@@ -1,0 +1,10 @@
+OBS cloud=aws
+WARNING: version difference between client (1.30) and server (1.37) exceeds the supported minor version skew of +/-1
+OBS kubernetes_version=v1.37.1-eks-91f89a9
+OBS nodes_ready_seconds=3
+OBS node_type=t3.medium
+OBS node_os_image=Amazon Linux 2023.12.20261118
+PASS 2 nodes Ready
+OBS system_pods_ready_seconds=4
+OBS system_pod_count=6
+PASS all system pods ready

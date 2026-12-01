@@ -1,0 +1,33 @@
+# A short-lived pod that fetches the Service by its cluster DNS name. It follows the namespace's
+# "restricted" rules, otherwise the namespace would refuse it. __IMAGE__ and __URL__ are filled
+# in by cases/05-cluster-dns.sh.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: dns-check
+spec:
+  restartPolicy: Never
+  automountServiceAccountToken: false
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 65532
+    runAsGroup: 65532
+    seccompProfile:
+      type: RuntimeDefault
+  containers:
+    - name: check
+      image: __IMAGE__
+      command: ["wget", "-qO-", "-T", "5", "__URL__"]
+      resources:
+        requests:
+          cpu: 10m
+          memory: 8Mi
+        limits:
+          cpu: 50m
+          memory: 32Mi
+      securityContext:
+        allowPrivilegeEscalation: false
+        readOnlyRootFilesystem: true
+        capabilities:
+          drop:
+            - ALL

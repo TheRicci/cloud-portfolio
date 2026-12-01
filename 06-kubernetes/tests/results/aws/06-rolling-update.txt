@@ -1,0 +1,4 @@
+OBS update_seconds=4
+OBS requests_during_update=21
+OBS requests_failed=0
+PASS update to v2 finished with 0 failed requests out of 21

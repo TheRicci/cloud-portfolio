@@ -1,0 +1,7 @@
+# The session script passes these as TF_VAR_* values, so this file is optional.
+# Never put keys, account IDs or subscription IDs here.
+location           = "eastus"
+session_id         = "s1"
+kubernetes_version = "1.34" # verify: same minor as AWS, in standard support
+node_vm_size       = "Standard_D2s_v5" # verify price and system pool rules
+api_allowed_cidr   = "203.0.113.7/32"

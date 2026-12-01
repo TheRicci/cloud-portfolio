@@ -1,0 +1,2 @@
+OBS refusal_message=Error from server (Forbidden): error when creating "C:/Users/Ricci/Documents/GitHub/cloud-portfolio/06-kubernetes/tests/cases/../fixtures/privileged-pod.yaml": pods "should-be-refused" is forbidden: violates PodSecurity "restricted:latest": privileged (container "bad" must not set securityContext.pr
+PASS the privileged pod was refused by the Pod Security rules

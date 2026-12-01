@@ -1,0 +1,8 @@
+OBS drain_seconds=15
+PASS node drained
+OBS ready_replicas_while_drained=1
+OBS pending_pods_while_drained=1
+OBS recovery_seconds=3
+OBS requests_during_drain=34
+OBS requests_failed=0
+PASS service stayed up through the drain (0 failed of 34 requests) and the pods are back on both nodes

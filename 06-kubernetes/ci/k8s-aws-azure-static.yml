@@ -1,0 +1,43 @@
+# Copy to .github/workflows/ in the repository root. Static checks only: it never touches a cloud.
+name: k8s-aws-azure static checks
+
+on:
+  pull_request:
+    paths:
+      - "06-kubernetes/**"
+  push:
+    branches: [main]
+    paths:
+      - "06-kubernetes/**"
+
+jobs:
+  static:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 06-kubernetes
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install shellcheck-py
+      - name: Shell scripts
+        run: shellcheck -x -P SCRIPTDIR deploy/*.sh tests/*.sh tests/cases/*.sh
+      - name: Install kubeconform
+        run: |
+          curl -fsSL https://github.com/yannh/kubeconform/releases/latest/download/kubeconform-linux-amd64.tar.gz | tar xz
+          sudo mv kubeconform /usr/local/bin/
+      - name: Manifests
+        run: kubeconform -strict -summary -kubernetes-version 1.31.0 deploy/k8s tests/fixtures
+      - uses: hashicorp/setup-terraform@v3
+      - name: Terraform format
+        run: terraform fmt -check -recursive
+      - name: Terraform validate (AWS)
+        run: |
+          terraform -chdir=aws init -backend=false
+          terraform -chdir=aws validate
+      - name: Terraform validate (Azure)
+        run: |
+          terraform -chdir=azure init -backend=false
+          terraform -chdir=azure validate
