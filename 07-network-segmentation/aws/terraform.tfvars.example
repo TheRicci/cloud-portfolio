@@ -1,0 +1,4 @@
+# The session script passes region, session ID, your IP and your public key as TF_VAR_* variables.
+# Only the instance size is set here if you want to override the default. Copy to terraform.tfvars (git-ignored).
+# Leave region unset here so it never overrides REGION in session.sh.
+instance_type = "t3.micro"

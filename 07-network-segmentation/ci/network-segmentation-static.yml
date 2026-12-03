@@ -1,0 +1,62 @@
+# Copy to .github/workflows/ in the repository root. Static checks only: it never touches a cloud.
+name: network-segmentation static checks
+
+on:
+  pull_request:
+    paths:
+      - "07-network-segmentation/**"
+  push:
+    branches: [main]
+    paths:
+      - "07-network-segmentation/**"
+
+jobs:
+  static:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 07-network-segmentation
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install shellcheck-py
+      - name: Shell scripts
+        run: shellcheck -x -P SCRIPTDIR session.sh tests/*.sh tests/checks/*.sh drills/*.sh
+      - name: The matrix has 17 well-formed rows
+        run: |
+          python3 - <<'PY'
+          import csv, sys
+          rows = list(csv.DictReader(open("tests/matrix.csv")))
+          assert len(rows) == 17, f"expected 17 rows, found {len(rows)}"
+          ids = [r["id"] for r in rows]
+          assert ids == [str(i) for i in range(1, 18)], f"ids are not 1..17: {ids}"
+          for r in rows:
+              assert r["from"] in ("runner", "web", "app", "db"), r
+              assert r["to"] in ("web", "app", "db", "internet"), r
+              assert r["port"].isdigit(), r
+              assert r["expect"] in ("open", "refused", "timeout"), r
+              assert r["why"].strip(), r
+          print("matrix ok")
+          PY
+      - name: Every drill has all three actions and an expected file
+        run: |
+          for f in drills/*-aws.sh drills/*-azure.sh; do
+            n="$(basename "$f" .sh)"
+            test -f "drills/expected/$n.txt" || { echo "missing drills/expected/$n.txt"; exit 1; }
+            for fn in drill_break drill_diagnose drill_restore; do
+              grep -q "^$fn()" "$f" || { echo "$f has no $fn"; exit 1; }
+            done
+          done
+      - uses: hashicorp/setup-terraform@v3
+      - name: Terraform format
+        run: terraform fmt -check -recursive
+      - name: Terraform validate (AWS)
+        run: |
+          terraform -chdir=aws init -backend=false
+          terraform -chdir=aws validate
+      - name: Terraform validate (Azure)
+        run: |
+          terraform -chdir=azure init -backend=false
+          terraform -chdir=azure validate

@@ -1,0 +1,36 @@
+[0m[1mdata.aws_availability_zones.available: Reading...[0m[0m
+[0m[1mdata.aws_ssm_parameter.ubuntu: Reading...[0m[0m
+[0m[1maws_key_pair.lab: Refreshing state... [id=net-lab-s12022141][0m
+[0m[1maws_vpc.lab: Refreshing state... [id=vpc-061bfa5d8d18723d3][0m
+[0m[1mdata.aws_ssm_parameter.ubuntu: Read complete after 1s [id=/aws/service/canonical/ubuntu/server/24.04/stable/current/amd64/hvm/ebs-gp3/ami-id][0m
+[0m[1mdata.aws_availability_zones.available: Read complete after 1s [id=us-east-1][0m
+[0m[1maws_internet_gateway.lab: Refreshing state... [id=igw-055d991f273187c30][0m
+[0m[1maws_route_table.private["app"]: Refreshing state... [id=rtb-06c447a8585c8f800][0m
+[0m[1maws_route_table.private["db"]: Refreshing state... [id=rtb-0a4a5e5d0cc197422][0m
+[0m[1maws_security_group.tier["app"]: Refreshing state... [id=sg-07a98107805fc1a51][0m
+[0m[1maws_security_group.tier["web"]: Refreshing state... [id=sg-0cba5c5dce3eef26d][0m
+[0m[1maws_security_group.tier["db"]: Refreshing state... [id=sg-0a98f0b555223e838][0m
+[0m[1maws_subnet.tier["db"]: Refreshing state... [id=subnet-0eb73aaec67fc00c5][0m
+[0m[1maws_subnet.tier["app"]: Refreshing state... [id=subnet-0547daca322b60ba9][0m
+[0m[1maws_subnet.tier["web"]: Refreshing state... [id=subnet-005a8a42683e2ca19][0m
+[0m[1maws_route_table.public: Refreshing state... [id=rtb-02db29d7089f2e3a1][0m
+[0m[1maws_vpc_security_group_ingress_rule.app_ssh: Refreshing state... [id=sgr-04fa9068634d63bd3][0m
+[0m[1maws_vpc_security_group_ingress_rule.db_service: Refreshing state... [id=sgr-00628f2ac3be314e1][0m
+[0m[1maws_vpc_security_group_ingress_rule.db_ssh: Refreshing state... [id=sgr-098e0d117a9672e22][0m
+[0m[1maws_vpc_security_group_ingress_rule.app_service: Refreshing state... [id=sgr-0237d7fa3a0963e52][0m
+[0m[1maws_vpc_security_group_ingress_rule.web_http: Refreshing state... [id=sgr-0afe415ec77e77d09][0m
+[0m[1maws_vpc_security_group_ingress_rule.web_ssh: Refreshing state... [id=sgr-0d13a16f638899036][0m
+[0m[1maws_vpc_security_group_egress_rule.all["db"]: Refreshing state... [id=sgr-0e94d5c8c5c35779b][0m
+[0m[1maws_vpc_security_group_egress_rule.all["app"]: Refreshing state... [id=sgr-0b3cc1debe3c5e002][0m
+[0m[1maws_vpc_security_group_egress_rule.all["web"]: Refreshing state... [id=sgr-0fa24133b95886b80][0m
+[0m[1maws_route_table_association.web: Refreshing state... [id=rtbassoc-0e8220c4fd0196d26][0m
+[0m[1maws_route_table_association.private["app"]: Refreshing state... [id=rtbassoc-001a06d6521a6a66f][0m
+[0m[1maws_route_table_association.private["db"]: Refreshing state... [id=rtbassoc-0c4b2fb35255e2434][0m
+[0m[1maws_instance.host["db"]: Refreshing state... [id=i-0828837938d900321][0m
+[0m[1maws_instance.host["app"]: Refreshing state... [id=i-0f548c1c5363866cc][0m
+[0m[1maws_instance.host["web"]: Refreshing state... [id=i-017f4e8f384830afc][0m
+
+[0m[1m[32mNo changes.[0m[1m Your infrastructure matches the configuration.[0m
+
+[0mTerraform has compared your real infrastructure against your configuration
+and found no differences, so no changes are needed.

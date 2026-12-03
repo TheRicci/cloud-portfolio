@@ -1,0 +1,32 @@
+#cloud-config
+# Shared by both clouds. Installs nothing: the app and data hosts have no internet.
+# Each host runs a plain Python web server as a stand-in for a web server, an API or a database.
+package_update: false
+package_upgrade: false
+write_files:
+  - path: /srv/lab/index.html
+    permissions: "0644"
+    content: |
+      ${role}
+  - path: /etc/systemd/system/lab-listener.service
+    permissions: "0644"
+    content: |
+      [Unit]
+      Description=Lab listener (${role}) on port ${port}
+      After=network-online.target
+      Wants=network-online.target
+
+      [Service]
+      User=nobody
+      WorkingDirectory=/srv/lab
+      ExecStart=/usr/bin/python3 -m http.server ${port} --bind 0.0.0.0
+      AmbientCapabilities=CAP_NET_BIND_SERVICE
+      NoNewPrivileges=yes
+      ProtectSystem=strict
+      Restart=always
+
+      [Install]
+      WantedBy=multi-user.target
+runcmd:
+  - [systemctl, daemon-reload]
+  - [systemctl, enable, --now, lab-listener.service]

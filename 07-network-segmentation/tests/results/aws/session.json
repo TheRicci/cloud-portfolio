@@ -1,0 +1,34 @@
+{
+  "meta": {
+    "cloud": "aws",
+    "session_id": "s12022141",
+    "region": "us-east-1",
+    "started_utc": "2026-12-03T00:41:41Z",
+    "reachability_analyzer": "on"
+  },
+  "timing_create_seconds": 45,
+  "baseline_green_after_seconds": 91,
+  "drills": {
+    "quick-fix": {
+      "caught_exactly": true,
+      "diagnosed": true,
+      "restored_green": true,
+      "terraform_plan_exit": 0
+    },
+    "one-layer-down": {
+      "caught_exactly": true,
+      "diagnosed": true,
+      "restored_green": true,
+      "terraform_plan_exit": 0
+    },
+    "exposure": {
+      "caught_exactly": true,
+      "diagnosed": true,
+      "restored_green": true,
+      "terraform_plan_exit": 2
+    }
+  },
+  "failures": 0,
+  "total_seconds_before_teardown": 982,
+  "total_seconds": 1095
+}

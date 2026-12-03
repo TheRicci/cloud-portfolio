@@ -1,0 +1,150 @@
+[0m[1mdata.aws_ssm_parameter.ubuntu: Reading...[0m[0m
+[0m[1mdata.aws_availability_zones.available: Reading...[0m[0m
+[0m[1maws_key_pair.lab: Refreshing state... [id=net-lab-s12022141][0m
+[0m[1maws_vpc.lab: Refreshing state... [id=vpc-061bfa5d8d18723d3][0m
+[0m[1mdata.aws_ssm_parameter.ubuntu: Read complete after 1s [id=/aws/service/canonical/ubuntu/server/24.04/stable/current/amd64/hvm/ebs-gp3/ami-id][0m
+[0m[1mdata.aws_availability_zones.available: Read complete after 1s [id=us-east-1][0m
+[0m[1maws_internet_gateway.lab: Refreshing state... [id=igw-055d991f273187c30][0m
+[0m[1maws_route_table.private["app"]: Refreshing state... [id=rtb-06c447a8585c8f800][0m
+[0m[1maws_route_table.private["db"]: Refreshing state... [id=rtb-0a4a5e5d0cc197422][0m
+[0m[1maws_security_group.tier["db"]: Refreshing state... [id=sg-0a98f0b555223e838][0m
+[0m[1maws_security_group.tier["web"]: Refreshing state... [id=sg-0cba5c5dce3eef26d][0m
+[0m[1maws_security_group.tier["app"]: Refreshing state... [id=sg-07a98107805fc1a51][0m
+[0m[1maws_subnet.tier["web"]: Refreshing state... [id=subnet-005a8a42683e2ca19][0m
+[0m[1maws_subnet.tier["db"]: Refreshing state... [id=subnet-0eb73aaec67fc00c5][0m
+[0m[1maws_subnet.tier["app"]: Refreshing state... [id=subnet-0547daca322b60ba9][0m
+[0m[1maws_route_table.public: Refreshing state... [id=rtb-02db29d7089f2e3a1][0m
+[0m[1maws_vpc_security_group_ingress_rule.app_ssh: Refreshing state... [id=sgr-04fa9068634d63bd3][0m
+[0m[1maws_vpc_security_group_ingress_rule.db_service: Refreshing state... [id=sgr-00628f2ac3be314e1][0m
+[0m[1maws_vpc_security_group_ingress_rule.web_ssh: Refreshing state... [id=sgr-0d13a16f638899036][0m
+[0m[1maws_vpc_security_group_ingress_rule.app_service: Refreshing state... [id=sgr-0237d7fa3a0963e52][0m
+[0m[1maws_vpc_security_group_egress_rule.all["db"]: Refreshing state... [id=sgr-0e94d5c8c5c35779b][0m
+[0m[1maws_vpc_security_group_egress_rule.all["app"]: Refreshing state... [id=sgr-0b3cc1debe3c5e002][0m
+[0m[1maws_vpc_security_group_egress_rule.all["web"]: Refreshing state... [id=sgr-0fa24133b95886b80][0m
+[0m[1maws_vpc_security_group_ingress_rule.db_ssh: Refreshing state... [id=sgr-098e0d117a9672e22][0m
+[0m[1maws_vpc_security_group_ingress_rule.web_http: Refreshing state... [id=sgr-0afe415ec77e77d09][0m
+[0m[1maws_route_table_association.web: Refreshing state... [id=rtbassoc-0e8220c4fd0196d26][0m
+[0m[1maws_route_table_association.private["app"]: Refreshing state... [id=rtbassoc-001a06d6521a6a66f][0m
+[0m[1maws_route_table_association.private["db"]: Refreshing state... [id=rtbassoc-0c4b2fb35255e2434][0m
+[0m[1maws_instance.host["db"]: Refreshing state... [id=i-0828837938d900321][0m
+[0m[1maws_instance.host["app"]: Refreshing state... [id=i-0f548c1c5363866cc][0m
+[0m[1maws_instance.host["web"]: Refreshing state... [id=i-017f4e8f384830afc][0m
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+[31m-[0m/[32m+[0m destroy and then create replacement[0m
+
+Terraform will perform the following actions:
+
+[1m  # aws_instance.host["db"][0m must be [1m[31mreplaced[0m
+[0m[31m-[0m/[32m+[0m[0m resource "aws_instance" "host" {
+      [33m~[0m[0m arn                                  = "arn:aws:ec2:us-east-1:563364225515:instance/i-0828837938d900321" -> (known after apply)
+      [33m~[0m[0m associate_public_ip_address          = true [33m->[0m[0m false [31m# forces replacement[0m[0m
+      [33m~[0m[0m availability_zone                    = "us-east-1a" -> (known after apply)
+      [33m~[0m[0m cpu_core_count                       = 1 -> (known after apply)
+      [33m~[0m[0m cpu_threads_per_core                 = 2 -> (known after apply)
+      [33m~[0m[0m disable_api_stop                     = false -> (known after apply)
+      [33m~[0m[0m disable_api_termination              = false -> (known after apply)
+      [33m~[0m[0m ebs_optimized                        = false -> (known after apply)
+      [32m+[0m[0m enable_primary_ipv6                  = (known after apply)
+      [31m-[0m[0m hibernation                          = false [90m-> null[0m[0m
+      [32m+[0m[0m host_id                              = (known after apply)
+      [32m+[0m[0m host_resource_group_arn              = (known after apply)
+      [32m+[0m[0m iam_instance_profile                 = (known after apply)
+      [33m~[0m[0m id                                   = "i-0828837938d900321" -> (known after apply)
+      [33m~[0m[0m instance_initiated_shutdown_behavior = "stop" -> (known after apply)
+      [32m+[0m[0m instance_lifecycle                   = (known after apply)
+      [33m~[0m[0m instance_state                       = "running" -> (known after apply)
+      [33m~[0m[0m ipv6_address_count                   = 0 -> (known after apply)
+      [33m~[0m[0m ipv6_addresses                       = [] -> (known after apply)
+      [33m~[0m[0m monitoring                           = false -> (known after apply)
+      [32m+[0m[0m outpost_arn                          = (known after apply)
+      [32m+[0m[0m password_data                        = (known after apply)
+      [32m+[0m[0m placement_group                      = (known after apply)
+      [33m~[0m[0m placement_partition_number           = 0 -> (known after apply)
+      [33m~[0m[0m primary_network_interface_id         = "eni-0d79ed9e9fa9f0e7c" -> (known after apply)
+      [33m~[0m[0m private_dns                          = "ip-10-40-2-10.ec2.internal" -> (known after apply)
+      [33m~[0m[0m public_dns                           = "ec2-3-229-111-176.compute-1.amazonaws.com" -> (known after apply)
+      [33m~[0m[0m public_ip                            = "3.229.111.176" -> (known after apply)
+      [33m~[0m[0m secondary_private_ips                = [] -> (known after apply)
+      [33m~[0m[0m security_groups                      = [] -> (known after apply)
+      [32m+[0m[0m spot_instance_request_id             = (known after apply)
+        tags                                 = {
+            "Name" = "net-lab-s12022141-db"
+        }
+      [33m~[0m[0m tenancy                              = "default" -> (known after apply)
+      [32m+[0m[0m user_data_base64                     = (known after apply)
+        [90m# (11 unchanged attributes hidden)[0m[0m
+
+      [33m~[0m[0m capacity_reservation_specification (known after apply)
+      [31m-[0m[0m capacity_reservation_specification {
+          [31m-[0m[0m capacity_reservation_preference = "open" [90m-> null[0m[0m
+        }
+
+      [33m~[0m[0m cpu_options (known after apply)
+      [31m-[0m[0m cpu_options {
+          [31m-[0m[0m core_count       = 1 [90m-> null[0m[0m
+          [31m-[0m[0m threads_per_core = 2 [90m-> null[0m[0m
+            [90m# (1 unchanged attribute hidden)[0m[0m
+        }
+
+      [31m-[0m[0m credit_specification {
+          [31m-[0m[0m cpu_credits = "unlimited" [90m-> null[0m[0m
+        }
+
+      [33m~[0m[0m ebs_block_device (known after apply)
+
+      [33m~[0m[0m enclave_options (known after apply)
+      [31m-[0m[0m enclave_options {
+          [31m-[0m[0m enabled = false [90m-> null[0m[0m
+        }
+
+      [33m~[0m[0m ephemeral_block_device (known after apply)
+
+      [33m~[0m[0m instance_market_options (known after apply)
+
+      [33m~[0m[0m maintenance_options (known after apply)
+      [31m-[0m[0m maintenance_options {
+          [31m-[0m[0m auto_recovery = "default" [90m-> null[0m[0m
+        }
+
+      [33m~[0m[0m metadata_options {
+          [33m~[0m[0m http_put_response_hop_limit = 2 -> (known after apply)
+          [33m~[0m[0m instance_metadata_tags      = "disabled" -> (known after apply)
+            [90m# (3 unchanged attributes hidden)[0m[0m
+        }
+
+      [33m~[0m[0m network_interface (known after apply)
+
+      [33m~[0m[0m private_dns_name_options (known after apply)
+      [31m-[0m[0m private_dns_name_options {
+          [31m-[0m[0m enable_resource_name_dns_a_record    = false [90m-> null[0m[0m
+          [31m-[0m[0m enable_resource_name_dns_aaaa_record = false [90m-> null[0m[0m
+          [31m-[0m[0m hostname_type                        = "ip-name" [90m-> null[0m[0m
+        }
+
+      [33m~[0m[0m root_block_device {
+          [33m~[0m[0m device_name           = "/dev/sda1" -> (known after apply)
+          [33m~[0m[0m iops                  = 3000 -> (known after apply)
+          [33m~[0m[0m kms_key_id            = "arn:aws:kms:us-east-1:563364225515:key/2aec216f-1cd2-4ae2-9a72-b24473149cb5" -> (known after apply)
+          [31m-[0m[0m tags                  = {} [90m-> null[0m[0m
+          [33m~[0m[0m tags_all              = {
+              [31m-[0m[0m "project" = "net-lab"
+              [31m-[0m[0m "session" = "s12022141"
+            } -> (known after apply)
+          [33m~[0m[0m throughput            = 125 -> (known after apply)
+          [33m~[0m[0m volume_id             = "vol-0703523e541c83df6" -> (known after apply)
+            [90m# (4 unchanged attributes hidden)[0m[0m
+        }
+    }
+
+[1mPlan:[0m [0m1 to add, 0 to change, 1 to destroy.
+
+Changes to Outputs:
+  [33m~[0m[0m db_eni_id           = "eni-0d79ed9e9fa9f0e7c" -> (known after apply)
+  [33m~[0m[0m db_instance_id      = "i-0828837938d900321" -> (known after apply)
+[90m
+─────────────────────────────────────────────────────────────────────────────[0m
+
+Note: You didn't use the -out option to save this plan, so Terraform can't
+guarantee to take exactly these actions if you run "terraform apply" now.

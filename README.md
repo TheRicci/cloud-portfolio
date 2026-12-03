@@ -13,6 +13,8 @@ Infrastructure projects across AWS and Azure — built to demonstrate production
 | 03 | [Observability and Alerting](./03-observability/) | 🔨 Building | AWS + Azure + Docker | Full-stack RED/USE metrics, Loki logs, multi-cloud alerting, Grafana & Prometheus |
 | 04 | [Backup and Restore Lab](./04-backup-and-restore/) | 🔨 Building | AWS + Azure | Multi-cloud backup and recovery drills with measured RTO/RPO |
 | 05 | [Hardening and Drift](./05-hardening-drift/) | 🔨 Building | AWS + Azure | Pull-mode Ansible OS hardening, Lynis before/after scoring, external probes & timed self-repair |
+| 06 | [Kubernetes on AWS and Azure](./06-kubernetes/) | 🔨 Building | AWS + Azure | Identical workload & 10-case test suite on EKS and AKS, PodSecurity restricted, auto teardown & audit |
+| 07 | [Network Segmentation & Reachability](./07-network-segmentation/) | 🔨 Building | AWS + Azure | 3-tier segmentation, 17-row TCP matrix, fault drills with Reachability Analyzer & Network Watcher |
 
 ---
 
@@ -57,13 +59,31 @@ cloud-portfolio/
 │   ├── workload/           # Target VM + Postgres + Go generator
 │   ├── docs/               # AWS and Azure deployment & drill guides
 │   └── tests/              # Automated backup and restore drills (RTO/RPO)
-└── 05-hardening-drift/
+├── 05-hardening-drift/
+│   ├── README.md
+│   ├── ansible/            # local.yml, hardening role, pull wrapper & systemd timer
+│   ├── common/             # Shared cloud-init bootstrap (weak baseline, decoy, bundle)
+│   ├── aws/                # Isolated AWS Terraform root
+│   ├── azure/              # Isolated Azure Terraform root
+│   ├── tests/              # Session runner, outside probes, on-VM checks & results
+│   ├── ci/                 # Static-check workflow template
+│   └── docs/               # AWS vs Azure measured results comparison
+├── 06-kubernetes/
+│   ├── README.md
+│   ├── aws/                # Isolated EKS Terraform root
+│   ├── azure/              # Isolated AKS Terraform root
+│   ├── deploy/             # Kubernetes workload, PodSecurity, PDB & LoadBalancer manifests
+│   ├── tests/              # 10-case test suite, cleanup audit & results
+│   ├── ci/                 # Static-check workflow template
+│   └── docs/               # AWS vs Azure comparison notes
+└── 07-network-segmentation/
     ├── README.md
-    ├── ansible/            # local.yml, hardening role, pull wrapper & systemd timer
-    ├── common/             # Shared cloud-init bootstrap (weak baseline, decoy, bundle)
+    ├── session.sh          # End-to-end session runner (apply, matrix, drills, teardown)
+    ├── common/             # Shared cloud-init listener bootstrap
     ├── aws/                # Isolated AWS Terraform root
     ├── azure/              # Isolated Azure Terraform root
-    ├── tests/              # Session runner, outside probes, on-VM checks & results
+    ├── drills/             # Fault-injection drills (break, diagnose, restore) & expected sets
+    ├── tests/              # 17-row TCP matrix, public-IP check, leftover audit & results
     ├── ci/                 # Static-check workflow template
     └── docs/               # AWS vs Azure measured results comparison
 ```

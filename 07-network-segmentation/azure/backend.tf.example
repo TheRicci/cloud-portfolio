@@ -1,0 +1,10 @@
+# Copy to backend.tf (git-ignored) after creating the storage account and container for state.
+terraform {
+  backend "azurerm" {
+    resource_group_name  = "REPLACE-with-the-state-resource-group"
+    storage_account_name = "REPLACE-with-the-state-storage-account"
+    container_name       = "tfstate"
+    key                  = "net-lab/azure.tfstate"
+    use_azuread_auth     = true
+  }
+}

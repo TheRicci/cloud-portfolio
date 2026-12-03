@@ -1,0 +1,10 @@
+# Copy to backend.tf (git-ignored) after creating the bucket. Use encrypted, remote state for live sessions.
+terraform {
+  backend "s3" {
+    bucket       = "REPLACE-with-your-state-bucket"
+    key          = "net-lab/aws.tfstate"
+    region       = "REPLACE-with-the-bucket-region"
+    encrypt      = true
+    use_lockfile = true # verify: needs a recent Terraform; otherwise configure a lock table
+  }
+}

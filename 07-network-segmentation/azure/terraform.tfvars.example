@@ -1,0 +1,4 @@
+# The session script passes location, session ID, your IP and your public key as TF_VAR_* variables.
+# Only the VM size is set here if you want to override the default. Copy to terraform.tfvars (git-ignored).
+# Leave location unset here so it never overrides REGION in session.sh.
+vm_size = "Standard_B2ats_v2"

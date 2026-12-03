@@ -1,0 +1,420 @@
+# Reachability Analyzer: web network interface to data network interface, TCP 5432
+{
+    "NetworkInsightsAnalyses": [
+        {
+            "NetworkInsightsAnalysisId": "nia-0b46fba90b111f8e6",
+            "NetworkInsightsAnalysisArn": "arn:aws:ec2:us-east-1:563364225515:network-insights-analysis/nia-0b46fba90b111f8e6",
+            "NetworkInsightsPathId": "nip-0dd03f60d8f083cf1",
+            "StartDate": "2026-12-03T00:46:52.750000+00:00",
+            "Status": "succeeded",
+            "NetworkPathFound": true,
+            "ForwardPathComponents": [
+                {
+                    "SequenceNumber": 1,
+                    "AttachedTo": {
+                        "Id": "i-017f4e8f384830afc",
+                        "Arn": "arn:aws:ec2:us-east-1:563364225515:instance/i-017f4e8f384830afc",
+                        "Name": "net-lab-s12022141-web"
+                    },
+                    "Component": {
+                        "Id": "eni-00d0b82d27062e8dd",
+                        "Arn": "arn:aws:ec2:us-east-1:563364225515:network-interface/eni-00d0b82d27062e8dd"
+                    },
+                    "OutboundHeader": {
+                        "DestinationAddresses": [
+                            "10.40.2.10/32"
+                        ],
+                        "DestinationPortRanges": [
+                            {
+                                "From": 5432,
+                                "To": 5432
+                            }
+                        ],
+                        "Protocol": "6",
+                        "SourceAddresses": [
+                            "10.40.0.10/32"
+                        ],
+                        "SourcePortRanges": [
+                            {
+                                "From": 0,
+                                "To": 65535
+                            }
+                        ]
+                    },
+                    "Subnet": {
+                        "Id": "subnet-005a8a42683e2ca19",
+                        "Arn": "arn:aws:ec2:us-east-1:563364225515:subnet/subnet-005a8a42683e2ca19",
+                        "Name": "net-lab-s12022141-web"
+                    },
+                    "Vpc": {
+                        "Id": "vpc-061bfa5d8d18723d3",
+                        "Arn": "arn:aws:ec2:us-east-1:563364225515:vpc/vpc-061bfa5d8d18723d3",
+                        "Name": "net-lab-s12022141"
+                    }
+                },
+                {
+                    "SequenceNumber": 2,
+                    "Component": {
+                        "Id": "sg-0cba5c5dce3eef26d",
+                        "Arn": "arn:aws:ec2:us-east-1:563364225515:security-group/sg-0cba5c5dce3eef26d",
+                        "Name": "net-lab-s12022141-web"
+                    },
+                    "SecurityGroupRule": {
+                        "Cidr": "0.0.0.0/0",
+                        "Direction": "egress",
+                        "Protocol": "all"
+                    }
+                },
+                {
+                    "SequenceNumber": 3,
+                    "AclRule": {
+                        "Cidr": "0.0.0.0/0",
+                        "Egress": true,
+                        "Protocol": "all",
+                        "RuleAction": "allow",
+                        "RuleNumber": 100
+                    },
+                    "Component": {
+                        "Id": "acl-095fe113fc781c55d",
+                        "Arn": "arn:aws:ec2:us-east-1:563364225515:network-acl/acl-095fe113fc781c55d"
+                    }
+                },
+                {
+                    "SequenceNumber": 4,
+                    "Component": {
+                        "Id": "rtb-02db29d7089f2e3a1",
+                        "Arn": "arn:aws:ec2:us-east-1:563364225515:route-table/rtb-02db29d7089f2e3a1",
+                        "Name": "net-lab-s12022141-public"
+                    },
+                    "RouteTableRoute": {
+                        "DestinationCidr": "10.40.0.0/16",
+                        "GatewayId": "local",
+                        "Origin": "createroutetable",
+                        "State": "active"
+                    }
+                },
+                {
+                    "SequenceNumber": 5,
+                    "AclRule": {
+                        "Cidr": "0.0.0.0/0",
+                        "Egress": false,
+                        "Protocol": "all",
+                        "RuleAction": "allow",
+                        "RuleNumber": 100
+                    },
+                    "Component": {
+                        "Id": "acl-095fe113fc781c55d",
+                        "Arn": "arn:aws:ec2:us-east-1:563364225515:network-acl/acl-095fe113fc781c55d"
+                    }
+                },
+                {
+                    "SequenceNumber": 6,
+                    "Component": {
+                        "Id": "sg-0a98f0b555223e838",
+                        "Arn": "arn:aws:ec2:us-east-1:563364225515:security-group/sg-0a98f0b555223e838",
+                        "Name": "net-lab-s12022141-db"
+                    },
+                    "SecurityGroupRule": {
+                        "Direction": "ingress",
+                        "SecurityGroupId": "sg-0cba5c5dce3eef26d",
+                        "PortRange": {
+                            "From": 5432,
+                            "To": 5432
+                        },
+                        "Protocol": "tcp"
+                    }
+                },
+                {
+                    "SequenceNumber": 7,
+                    "AttachedTo": {
+                        "Id": "i-0828837938d900321",
+                        "Arn": "arn:aws:ec2:us-east-1:563364225515:instance/i-0828837938d900321",
+                        "Name": "net-lab-s12022141-db"
+                    },
+                    "Component": {
+                        "Id": "eni-0d79ed9e9fa9f0e7c",
+                        "Arn": "arn:aws:ec2:us-east-1:563364225515:network-interface/eni-0d79ed9e9fa9f0e7c"
+                    },
+                    "InboundHeader": {
+                        "DestinationAddresses": [
+                            "10.40.2.10/32"
+                        ],
+                        "DestinationPortRanges": [
+                            {
+                                "From": 5432,
+                                "To": 5432
+                            }
+                        ],
+                        "Protocol": "6",
+                        "SourceAddresses": [
+                            "10.40.0.10/32"
+                        ],
+                        "SourcePortRanges": [
+                            {
+                                "From": 0,
+                                "To": 65535
+                            }
+                        ]
+                    },
+                    "Subnet": {
+                        "Id": "subnet-0eb73aaec67fc00c5",
+                        "Arn": "arn:aws:ec2:us-east-1:563364225515:subnet/subnet-0eb73aaec67fc00c5",
+                        "Name": "net-lab-s12022141-db"
+                    },
+                    "Vpc": {
+                        "Id": "vpc-061bfa5d8d18723d3",
+                        "Arn": "arn:aws:ec2:us-east-1:563364225515:vpc/vpc-061bfa5d8d18723d3",
+                        "Name": "net-lab-s12022141"
+                    }
+                }
+            ],
+            "ReturnPathComponents": [
+                {
+                    "SequenceNumber": 1,
+                    "AttachedTo": {
+                        "Id": "i-0828837938d900321",
+                        "Arn": "arn:aws:ec2:us-east-1:563364225515:instance/i-0828837938d900321",
+                        "Name": "net-lab-s12022141-db"
+                    },
+                    "Component": {
+                        "Id": "eni-0d79ed9e9fa9f0e7c",
+                        "Arn": "arn:aws:ec2:us-east-1:563364225515:network-interface/eni-0d79ed9e9fa9f0e7c"
+                    },
+                    "OutboundHeader": {
+                        "DestinationAddresses": [
+                            "10.40.0.10/32"
+                        ],
+                        "DestinationPortRanges": [
+                            {
+                                "From": 0,
+                                "To": 65535
+                            }
+                        ],
+                        "Protocol": "6",
+                        "SourceAddresses": [
+                            "10.40.2.10/32"
+                        ],
+                        "SourcePortRanges": [
+                            {
+                                "From": 5432,
+                                "To": 5432
+                            }
+                        ]
+                    },
+                    "Subnet": {
+                        "Id": "subnet-0eb73aaec67fc00c5",
+                        "Arn": "arn:aws:ec2:us-east-1:563364225515:subnet/subnet-0eb73aaec67fc00c5",
+                        "Name": "net-lab-s12022141-db"
+                    },
+                    "Vpc": {
+                        "Id": "vpc-061bfa5d8d18723d3",
+                        "Arn": "arn:aws:ec2:us-east-1:563364225515:vpc/vpc-061bfa5d8d18723d3",
+                        "Name": "net-lab-s12022141"
+                    }
+                },
+                {
+                    "SequenceNumber": 2,
+                    "Component": {
+                        "Id": "sg-0a98f0b555223e838",
+                        "Arn": "arn:aws:ec2:us-east-1:563364225515:security-group/sg-0a98f0b555223e838",
+                        "Name": "net-lab-s12022141-db"
+                    }
+                },
+                {
+                    "SequenceNumber": 3,
+                    "AclRule": {
+                        "Cidr": "0.0.0.0/0",
+                        "Egress": true,
+                        "Protocol": "all",
+                        "RuleAction": "allow",
+                        "RuleNumber": 100
+                    },
+                    "Component": {
+                        "Id": "acl-095fe113fc781c55d",
+                        "Arn": "arn:aws:ec2:us-east-1:563364225515:network-acl/acl-095fe113fc781c55d"
+                    }
+                },
+                {
+                    "SequenceNumber": 4,
+                    "Component": {
+                        "Id": "rtb-0a4a5e5d0cc197422",
+                        "Arn": "arn:aws:ec2:us-east-1:563364225515:route-table/rtb-0a4a5e5d0cc197422",
+                        "Name": "net-lab-s12022141-private-db"
+                    },
+                    "RouteTableRoute": {
+                        "DestinationCidr": "10.40.0.0/16",
+                        "GatewayId": "local",
+                        "Origin": "createroutetable",
+                        "State": "active"
+                    }
+                },
+                {
+                    "SequenceNumber": 5,
+                    "AclRule": {
+                        "Cidr": "0.0.0.0/0",
+                        "Egress": false,
+                        "Protocol": "all",
+                        "RuleAction": "allow",
+                        "RuleNumber": 100
+                    },
+                    "Component": {
+                        "Id": "acl-095fe113fc781c55d",
+                        "Arn": "arn:aws:ec2:us-east-1:563364225515:network-acl/acl-095fe113fc781c55d"
+                    }
+                },
+                {
+                    "SequenceNumber": 6,
+                    "Component": {
+                        "Id": "sg-0cba5c5dce3eef26d",
+                        "Arn": "arn:aws:ec2:us-east-1:563364225515:security-group/sg-0cba5c5dce3eef26d",
+                        "Name": "net-lab-s12022141-web"
+                    }
+                },
+                {
+                    "SequenceNumber": 7,
+                    "AttachedTo": {
+                        "Id": "i-017f4e8f384830afc",
+                        "Arn": "arn:aws:ec2:us-east-1:563364225515:instance/i-017f4e8f384830afc",
+                        "Name": "net-lab-s12022141-web"
+                    },
+                    "Component": {
+                        "Id": "eni-00d0b82d27062e8dd",
+                        "Arn": "arn:aws:ec2:us-east-1:563364225515:network-interface/eni-00d0b82d27062e8dd"
+                    },
+                    "InboundHeader": {
+                        "DestinationAddresses": [
+                            "10.40.0.10/32"
+                        ],
+                        "DestinationPortRanges": [
+                            {
+                                "From": 0,
+                                "To": 65535
+                            }
+                        ],
+                        "Protocol": "6",
+                        "SourceAddresses": [
+                            "10.40.2.10/32"
+                        ],
+                        "SourcePortRanges": [
+                            {
+                                "From": 5432,
+                                "To": 5432
+                            }
+                        ]
+                    },
+                    "Subnet": {
+                        "Id": "subnet-005a8a42683e2ca19",
+                        "Arn": "arn:aws:ec2:us-east-1:563364225515:subnet/subnet-005a8a42683e2ca19",
+                        "Name": "net-lab-s12022141-web"
+                    },
+                    "Vpc": {
+                        "Id": "vpc-061bfa5d8d18723d3",
+                        "Arn": "arn:aws:ec2:us-east-1:563364225515:vpc/vpc-061bfa5d8d18723d3",
+                        "Name": "net-lab-s12022141"
+                    }
+                }
+            ],
+            "Tags": [
+                {
+                    "Key": "project",
+                    "Value": "net-lab"
+                }
+            ]
+        }
+    ]
+}
+
+# Rules on the data security group
+{
+    "SecurityGroupRules": [
+        {
+            "SecurityGroupRuleId": "sgr-098e0d117a9672e22",
+            "GroupId": "sg-0a98f0b555223e838",
+            "GroupOwnerId": "563364225515",
+            "IsEgress": false,
+            "IpProtocol": "tcp",
+            "FromPort": 22,
+            "ToPort": 22,
+            "ReferencedGroupInfo": {
+                "GroupId": "sg-0cba5c5dce3eef26d",
+                "UserId": "563364225515"
+            },
+            "Description": "ssh from web",
+            "Tags": [
+                {
+                    "Key": "project",
+                    "Value": "net-lab"
+                },
+                {
+                    "Key": "session",
+                    "Value": "s12022141"
+                }
+            ],
+            "SecurityGroupRuleArn": "arn:aws:ec2:us-east-1:563364225515:security-group-rule/sgr-098e0d117a9672e22"
+        },
+        {
+            "SecurityGroupRuleId": "sgr-00628f2ac3be314e1",
+            "GroupId": "sg-0a98f0b555223e838",
+            "GroupOwnerId": "563364225515",
+            "IsEgress": false,
+            "IpProtocol": "tcp",
+            "FromPort": 5432,
+            "ToPort": 5432,
+            "ReferencedGroupInfo": {
+                "GroupId": "sg-07a98107805fc1a51",
+                "UserId": "563364225515"
+            },
+            "Description": "5432 from app",
+            "Tags": [
+                {
+                    "Key": "project",
+                    "Value": "net-lab"
+                },
+                {
+                    "Key": "session",
+                    "Value": "s12022141"
+                }
+            ],
+            "SecurityGroupRuleArn": "arn:aws:ec2:us-east-1:563364225515:security-group-rule/sgr-00628f2ac3be314e1"
+        },
+        {
+            "SecurityGroupRuleId": "sgr-03b05743679a8d9a2",
+            "GroupId": "sg-0a98f0b555223e838",
+            "GroupOwnerId": "563364225515",
+            "IsEgress": false,
+            "IpProtocol": "tcp",
+            "FromPort": 5432,
+            "ToPort": 5432,
+            "ReferencedGroupInfo": {
+                "GroupId": "sg-0cba5c5dce3eef26d",
+                "UserId": "563364225515"
+            },
+            "Description": "net-lab-drill-quick-fix",
+            "Tags": [],
+            "SecurityGroupRuleArn": "arn:aws:ec2:us-east-1:563364225515:security-group-rule/sgr-03b05743679a8d9a2"
+        },
+        {
+            "SecurityGroupRuleId": "sgr-0e94d5c8c5c35779b",
+            "GroupId": "sg-0a98f0b555223e838",
+            "GroupOwnerId": "563364225515",
+            "IsEgress": true,
+            "IpProtocol": "-1",
+            "FromPort": -1,
+            "ToPort": -1,
+            "CidrIpv4": "0.0.0.0/0",
+            "Description": "all outbound",
+            "Tags": [
+                {
+                    "Key": "project",
+                    "Value": "net-lab"
+                },
+                {
+                    "Key": "session",
+                    "Value": "s12022141"
+                }
+            ],
+            "SecurityGroupRuleArn": "arn:aws:ec2:us-east-1:563364225515:security-group-rule/sgr-0e94d5c8c5c35779b"
+        }
+    ]
+}
+VERDICT: the rule named net-lab-drill-quick-fix lets the web security group reach 5432 on the data tier

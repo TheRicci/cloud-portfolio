@@ -1,0 +1,18 @@
+id,from,to,port,expect,why
+1,runner,web,80,open,The front door works from your IP
+2,runner,web,22,open,Admin access works from your IP
+3,runner,web,5432,timeout,An unlisted port is closed to the world. No listener here so refused would mean the rule is open
+4,web,app,8080,open,The web tier reaches the app tier
+5,web,app,22,open,The jump path to the app host
+6,web,db,5432,timeout,Segmentation. The web tier cannot reach the data tier
+7,web,db,22,open,The jump path to the data host
+8,app,db,5432,open,The app tier reaches the data tier. Control for row 6
+9,app,db,22,timeout,No sideways SSH between private hosts
+10,app,web,80,timeout,The app tier cannot start a connection back to the web tier
+11,app,web,22,timeout,Same for SSH
+12,db,app,8080,timeout,The data tier cannot start a connection to the app tier. Control: row 4
+13,db,web,80,timeout,Same towards the web tier
+14,db,web,22,timeout,Same for SSH
+15,web,internet,443,open,The public tier has egress. Target is 1.1.1.1 so no DNS is involved
+16,app,internet,443,timeout,The app tier has no egress
+17,db,internet,443,timeout,The data tier has no egress. Control: row 15
