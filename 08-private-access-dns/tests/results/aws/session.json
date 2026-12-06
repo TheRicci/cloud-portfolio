@@ -1,0 +1,30 @@
+{
+  "meta": {
+    "cloud": "aws",
+    "session_id": "s12061717",
+    "region": "us-east-1",
+    "started_utc": "2026-12-06T20:17:57Z"
+  },
+  "timing_create_seconds": 89,
+  "baseline_green_after_seconds": 274,
+  "drills": {
+    "dns-off": {
+      "caught_exactly": true,
+      "diagnosed": true,
+      "restored_green": true
+    },
+    "path-gone": {
+      "caught_exactly": true,
+      "diagnosed": true,
+      "restored_green": true
+    },
+    "firewall": {
+      "caught_exactly": true,
+      "diagnosed": true,
+      "restored_green": true
+    }
+  },
+  "failures": 0,
+  "total_seconds_before_teardown": 1105,
+  "total_seconds": 1353
+}

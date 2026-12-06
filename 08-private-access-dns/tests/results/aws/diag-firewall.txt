@@ -1,0 +1,4 @@
+# Inbound rules on the endpoint security group
+[]
+# What the private host resolves the service name to (still the private address)
+10.50.1.39

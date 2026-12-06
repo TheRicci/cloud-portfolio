@@ -1,0 +1,12 @@
+id,vantage,probe,expect,got,result,seconds
+1,client,dns-private-service,private,private,pass,5
+2,jump,dns-private-service,private,private,pass,2
+3,runner,dns-private-service,public,public,pass,1
+4,client,service-call,ok,ok,pass,4
+5,client,data-read,ok,timeout,fail,45
+6,client,data-denied,denied,timeout,fail,45
+7,client,dns-gateway,public,public,pass,5
+8,client,unlisted-service,timeout,timeout,pass,10
+9,client,egress,timeout,timeout,pass,8
+10,jump,egress,open,open,pass,2
+11,runner,anon-access,denied,denied,pass,1

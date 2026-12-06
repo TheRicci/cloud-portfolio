@@ -1,0 +1,7 @@
+# Is private DNS enabled on the endpoint?
+{
+    "PrivateDnsEnabled": false,
+    "State": "available"
+}
+# What the private host resolves the service name to
+13.217.79.90

@@ -15,6 +15,7 @@ Infrastructure projects across AWS and Azure — built to demonstrate production
 | 05 | [Hardening and Drift](./05-hardening-drift/) | 🔨 Building | AWS + Azure | Pull-mode Ansible OS hardening, Lynis before/after scoring, external probes & timed self-repair |
 | 06 | [Kubernetes on AWS and Azure](./06-kubernetes/) | 🔨 Building | AWS + Azure | Identical workload & 10-case test suite on EKS and AKS, PodSecurity restricted, auto teardown & audit |
 | 07 | [Network Segmentation & Reachability](./07-network-segmentation/) | 🔨 Building | AWS + Azure | 3-tier segmentation, 17-row TCP matrix, fault drills with Reachability Analyzer & Network Watcher |
+| 08 | [Private Access and DNS](./08-private-access-dns/) | 🔨 Building | AWS + Azure | Gateway vs interface/private endpoints, 3-vantage DNS proof, 11-row check suite & fault drills |
 
 ---
 
@@ -76,15 +77,24 @@ cloud-portfolio/
 │   ├── tests/              # 10-case test suite, cleanup audit & results
 │   ├── ci/                 # Static-check workflow template
 │   └── docs/               # AWS vs Azure comparison notes
-└── 07-network-segmentation/
+├── 07-network-segmentation/
+│   ├── README.md
+│   ├── session.sh          # End-to-end session runner (apply, matrix, drills, teardown)
+│   ├── common/             # Shared cloud-init listener bootstrap
+│   ├── aws/                # Isolated AWS Terraform root
+│   ├── azure/              # Isolated Azure Terraform root
+│   ├── drills/             # Fault-injection drills (break, diagnose, restore) & expected sets
+│   ├── tests/              # 17-row TCP matrix, public-IP check, leftover audit & results
+│   ├── ci/                 # Static-check workflow template
+│   └── docs/               # AWS vs Azure measured results comparison
+└── 08-private-access-dns/
     ├── README.md
-    ├── session.sh          # End-to-end session runner (apply, matrix, drills, teardown)
-    ├── common/             # Shared cloud-init listener bootstrap
-    ├── aws/                # Isolated AWS Terraform root
-    ├── azure/              # Isolated Azure Terraform root
+    ├── session.sh          # End-to-end session runner (apply, seed, checks, drills, teardown)
+    ├── deploy/             # Azure jump-host blob seeding script
+    ├── aws/                # Isolated AWS Terraform root (S3 gateway + STS interface endpoint)
+    ├── azure/              # Isolated Azure Terraform root (Storage private endpoint + Private DNS)
     ├── drills/             # Fault-injection drills (break, diagnose, restore) & expected sets
-    ├── tests/              # 17-row TCP matrix, public-IP check, leftover audit & results
-    ├── ci/                 # Static-check workflow template
+    ├── tests/              # 11-row check suite, AWS/Azure probes, leftover audit & results
     └── docs/               # AWS vs Azure measured results comparison
 ```
 

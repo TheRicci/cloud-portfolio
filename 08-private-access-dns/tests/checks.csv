@@ -1,0 +1,12 @@
+id,vantage,probe,expect,clouds,why
+1,client,dns-private-service,private,both,Inside the network the service name resolves to a private address
+2,jump,dns-private-service,private,both,The answer follows the network and not the host
+3,runner,dns-private-service,public,both,Outside the network the same name resolves to a public address
+4,client,service-call,ok,both,The service answers although there is no internet route
+5,client,data-read,ok,both,The identity can read the data it is allowed to read
+6,client,data-denied,denied,both,Reachable but not authorized is a different failure from unreachable
+7,client,dns-gateway,public,aws,A gateway endpoint works by route so the name still resolves to a public address
+8,client,unlisted-service,timeout,both,A service with no private path is unreachable
+9,client,egress,timeout,both,The private host has no way to the internet
+10,jump,egress,open,both,Control: the public host does have internet access
+11,runner,anon-access,denied,both,The data is not public

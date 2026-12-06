@@ -1,0 +1,11 @@
+# Routes in the private route table (a working gateway endpoint adds a prefix-list route)
+[
+    {
+        "DestinationCidrBlock": "10.50.0.0/16",
+        "GatewayId": "local",
+        "Origin": "CreateRouteTable",
+        "State": "active"
+    }
+]
+# What the private host resolves the S3 name to (unchanged: gateway endpoints do not touch DNS)
+52.216.24.174
